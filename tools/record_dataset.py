@@ -140,7 +140,7 @@ def rebuild_manifest(dataset_root: str = DATASET_ROOT, manifest_path: str = MANI
 
     for speaker_id in sorted(os.listdir(dataset_root)):
         speaker_dir = os.path.join(dataset_root, speaker_id)
-        if not os.path.isdir(speaker_dir):
+        if not os.path.isdir(speaker_dir) or speaker_id.startswith("_"):
             continue
         for category in sorted(os.listdir(speaker_dir)):
             cat_dir = os.path.join(speaker_dir, category)
@@ -148,7 +148,7 @@ def rebuild_manifest(dataset_root: str = DATASET_ROOT, manifest_path: str = MANI
                 continue
             label = CATEGORIES[category]["label"]
             for fname in sorted(os.listdir(cat_dir)):
-                if not fname.lower().endswith(".wav"):
+                if fname.startswith("._") or not fname.lower().endswith(".wav"):
                     continue
                 full_path = os.path.join(cat_dir, fname)
                 rel_path = os.path.relpath(full_path, ROOT_DIR).replace("\\", "/")
