@@ -2,12 +2,13 @@ import time
 import logging
 import numpy as np
 
+logger = logging.getLogger(__name__)
+
 try:
     from faster_whisper import WhisperModel
-except ImportError:
+except ImportError as e:
     WhisperModel = None
-
-logger = logging.getLogger(__name__)
+    logger.error(f"Failed to import faster_whisper (run 'pip install -r requirements.txt'): {e}")
 
 class LocalASREngine:
     """
