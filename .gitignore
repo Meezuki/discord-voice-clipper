@@ -50,12 +50,16 @@ temp/
 scratch/
 
 # Local ASR & KWS Models (large binary files)
-models/
+models/*
+!models/wakeword/
+models/wakeword/*
 vosk-model-*/
 *.bin
 *.onnx
 *.pt
 *.pth
+!models/wakeword/bot_clip_that.onnx
+!models/wakeword/model_config.json
 
 # Testing & Coverage
 .pytest_cache/
