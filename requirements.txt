@@ -1,5 +1,7 @@
 discord.py>=2.3.2
 discord-ext-voice-recv>=0.5.0
+# davey 0.2 needs prepare_transition(), which discord.py does not call: no decryption keys are created
+davey>=0.1.0,<0.2
 pynacl>=1.5.0
 faster-whisper>=1.0.0
 torch>=2.0.0
